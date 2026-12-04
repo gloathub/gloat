@@ -2,21 +2,27 @@
 
 defn main(fun *args):
   case fun:
-    # IPC: sh (direct exec) - field extraction
+    # IPC: sh (direct exec, captured output) - field extraction
     'sh-exit':
       say: ys::v0::ipc/sh(args*).:exit
     'sh-stdout':
       say: trim(ys::v0::ipc/sh(args*).:out)
     'sh-stderr':
       say: trim(ys::v0::ipc/sh(args*).:err)
+    'sh-stdin':
+      say: trim(ys::v0::ipc/sh({:in "from stdin"} args*).:out)
+    'sh-extra-env':
+      say: trim(ys::v0::ipc/sh({:extra-env {"GLOAT_TEST" "ok"}} args*).:out)
 
-    # IPC: shell (via /bin/sh -c) - field extraction
+    # IPC: shell (inherited stdio, dies on failure) - field extraction
+    'shell-inherit':
+      ys::v0::ipc/shell: args*
     'shell-exit':
-      say: ys::v0::ipc/shell(args*).:exit
+      say: ys::v0::ipc/shell({:continue true} args*).:exit
     'shell-stdout':
-      say: trim(ys::v0::ipc/shell(args*).:out)
+      say: trim(ys::v0::ipc/shell({:out :string} args*).:out)
     'shell-stderr':
-      say: trim(ys::v0::ipc/shell(args*).:err)
+      say: trim(ys::v0::ipc/shell({:err :string} args*).:err)
 
     # IPC: string-returning wrappers
     'sh-out':

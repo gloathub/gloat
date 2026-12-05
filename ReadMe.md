@@ -348,6 +348,15 @@ gloat -Egraalvm app.clj -o app
 gloat -Egraalvm --run app.clj -- arg1 arg2
 ```
 
+Use `-O` / `--optimize` to set the Native Image optimization level (`0`, `1`,
+`2`, `3`, `b` or `s`).
+The default is `1`, which builds much faster than the Native Image default
+of `2`:
+
+```bash
+gloat -Egraalvm -O3 app.clj -o app
+```
+
 GraalVM and Leiningen are installed in Gloat's local cache the first time this
 engine is used. This initial implementation supports Clojure binary output
 only. It does not support YAMLScript, shared libraries, cross-compilation,
@@ -573,6 +582,7 @@ Add arguments to the URL query, for example `?3` or `?one,two`.
 
 -E, --engine ... Compilation engine: glj, graalvm, jolt, lgvm, lglvm, or lgl (default: glj)
 --engines        List available compilation engines
+-O, --optimize ... GraalVM optimization level: 0, 1, 2, 3, b or s (default: 1)
 
 --platform ...   Cross-compile (e.g., linux/amd64; see --platforms)
 --platforms      List available cross-compilation platforms

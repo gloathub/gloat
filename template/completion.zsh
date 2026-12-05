@@ -47,6 +47,7 @@ _gloat() {
         '(-t --to)'{-t,--to}'[Output format]:format:->formats' \
         '(-o --out)'{-o,--out}'[Output file or directory]:output file:_files' \
         '(-E --engine)'{-E,--engine}'[Compilation engine]:engine:->engines' \
+        '(-O --optimize)'{-O,--optimize}'[GraalVM optimization level]:level:(0 1 2 3 b s)' \
         '--platform[Cross-compile]:platform:->platforms' \
         '(-X --ext)'{-X,--ext}'[Enable processing extension]:extension:(brotli deps goimports gzip html open prune report serve)' \
         '--ns[Override namespace]:namespace:' \

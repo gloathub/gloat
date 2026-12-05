@@ -315,6 +315,9 @@
 ;; GraalVM Native Image currently builds host-native Clojure executables.
 (def graal-engine-formats #{"bin"})
 
+;; The -O levels of GraalVM native-image.
+(def graal-optimize-levels #{"0" "1" "2" "3" "b" "s"})
+
 ;; Jolt currently builds host-native Clojure executables.
 (def jolt-engine-formats #{"bin"})
 
@@ -2087,7 +2090,7 @@ Less common:
                                  :extra-env build-env}
                                 io-opts)
                          [native-image
-                          "-O1"
+                          (str "-O" (or (:optimize *opts*) "1"))
                           "--no-fallback"
                           "--initialize-at-build-time"
                           "--initialize-at-run-time=clojure.lang.Compiler"
@@ -3095,6 +3098,13 @@ Less common:
                (not (contains? jolt-engine-formats format-guess)))
       (die "Engine 'jolt' does not support format '" format-guess "'"
            " (supported: bin)"))
+
+    (when-let [level (:optimize opts)]
+      (when-not (= "graalvm" engine)
+        (die "-O/--optimize is only supported by the 'graalvm' engine"))
+      (when-not (contains? graal-optimize-levels level)
+        (die "Unknown optimization level '" level "' (supported: "
+             (str/join ", " (sort graal-optimize-levels)) ")")))
 
     (when (= "graalvm" engine)
       (when platform

@@ -4,7 +4,7 @@ _gloat() {
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
 
-    opts="-h --help --version -t --to -o --out -E --engine
+    opts="-h --help --version -t --to -o --out -E --engine -O --optimize
           -F --fmt -C --color -w --width
           -r --run -T --time -f --force -v --verbose -q --quiet
           --platform -X --ext --ns --module

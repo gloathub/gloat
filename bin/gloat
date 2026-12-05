@@ -68,6 +68,7 @@ module=       Go module name (e.g., github.com/user/project)
 
 E,engine=     Compilation engine: glj, graalvm, jolt, lgvm, lglvm, or lgl (default: glj)
 engines       List available compilation engines
+O,optimize=   GraalVM optimization level: 0, 1, 2, 3, b or s (default: 1)
 
 platform=     Cross-compile (e.g., linux/amd64; see --platforms)
 platforms     List available cross-compilation platforms

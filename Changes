@@ -1,3 +1,8 @@
+- version: 0.1.96
+  date:    Sat Dec  5 03:11:25 PM EST 2026
+  changes:
+  - Add -O option for the GraalVM optimization level
+
 - version: 0.1.95
   date:    Fri Nov 27 04:25:24 PM EST 2026
   changes:

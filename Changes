@@ -1,3 +1,9 @@
+- version: 0.1.97
+  date:    Sun Dec  6 11:13:23 PM EST 2026
+  changes:
+  - Pin the ys-v0-glj v0.1.12 and ys-v1-glj v0.1.2 runtimes
+  - Test the babashka semantics of the ipc functions
+
 - version: 0.1.95
   date:    Fri Nov 27 04:25:24 PM EST 2026
   changes:

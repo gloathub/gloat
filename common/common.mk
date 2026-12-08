@@ -1,4 +1,4 @@
-GLOAT-VERSION := 0.1.97
+GLOAT-VERSION := 0.1.98
 
 GLOJURE-VERSION := 0.7.25
 GLOJURE-REPO := https://github.com/glojurelang/glojure

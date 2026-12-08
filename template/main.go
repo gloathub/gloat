@@ -4,6 +4,7 @@ import (
 	"os"
 	"strings"
 	"github.com/glojurelang/glojure/pkg/glj"
+	"github.com/glojurelang/glojure/pkg/javacompat/shutdown"
 	"github.com/glojurelang/glojure/pkg/lang"
 	_ "GO-MODULE/pkg/PACKAGE-PATH"
 YS-IMPORTS
@@ -11,6 +12,13 @@ ALL-NS-IMPORTS
 )
 
 func main() {
+	// Exit the JVM way: INT, TERM and HUP run the java.lang.Runtime
+	// shutdown hooks and exit with 128 plus the signal number, and the
+	// hooks also run when -main returns or panics. System/exit runs them
+	// itself.
+	shutdown.InstallTerminator()
+	defer shutdown.RunHooks()
+
 	require := glj.Var("clojure.core", "require")
 YS-REQUIRES
 ALL-NS-REQUIRES

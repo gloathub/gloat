@@ -841,6 +841,9 @@ gloat --which=glj,go,ys
 
 If Gloat-managed tools have not yet been installed, gloat will install them
 first; any install output is suppressed so the captured value is just the path.
+A tool that Gloat manages, such as `glj`, `go` or `lg`, resolves to the version
+Gloat pins even when another version is on PATH; other commands, such as `git`,
+come from PATH.
 
 ### Resetting Dependencies
 

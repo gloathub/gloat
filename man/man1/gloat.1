@@ -368,6 +368,16 @@ gloat -Egraalvm --run app.clj -- arg1 arg2
 .EE
 
 .PP
+Use \fB-O\fR / \fB--optimize\fR to set the Native Image optimization level (\fB0\fR, \fB1\fR,
+\fB2\fR, \fB3\fR, \fBb\fR or \fBs\fR).
+The default is \fB1\fR, which builds much faster than the Native Image default
+of \fB2\fR:
+
+.EX
+gloat -Egraalvm -O3 app.clj -o app
+.EE
+
+.PP
 GraalVM and Leiningen are installed in Gloat's local cache the first time this
 engine is used. This initial implementation supports Clojure binary output
 only. It does not support YAMLScript, shared libraries, cross-compilation,
@@ -618,6 +628,7 @@ Add arguments to the URL query, for example \fB?3\fR or \fB?one,two\fR\&.
 
 -E, --engine ... Compilation engine: glj, graalvm, jolt, lgvm, lglvm, or lgl (default: glj)
 --engines        List available compilation engines
+-O, --optimize ... GraalVM optimization level: 0, 1, 2, 3, b or s (default: 1)
 
 --platform ...   Cross-compile (e.g., linux/amd64; see --platforms)
 --platforms      List available cross-compilation platforms
@@ -885,6 +896,9 @@ gloat --which=glj,go,ys
 .PP
 If Gloat-managed tools have not yet been installed, gloat will install them
 first; any install output is suppressed so the captured value is just the path.
+A tool that Gloat manages, such as \fBglj\fR, \fBgo\fR or \fBlg\fR, resolves to the version
+Gloat pins even when another version is on PATH; other commands, such as \fBgit\fR,
+come from PATH.
 
 .SS Resetting Dependencies
 If your cached dependencies become corrupted or you want a clean reinstall,

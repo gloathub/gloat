@@ -49,12 +49,7 @@ cat > "$path_bin/git" <<EOF
 touch '$path_git_marker'
 exec '$real_git' "\$@"
 EOF
-cat > "$path_bin/lg" <<EOF
-#!/usr/bin/env bash
-echo "not the managed lg" >&2
-exit 1
-EOF
-chmod +x "$path_bin/make" "$path_bin/git" "$path_bin/lg"
+chmod +x "$path_bin/make" "$path_bin/git"
 try "PATH='$path_bin:/usr/bin:/bin' '$GLOAT_BIN' --invalid-option"
 is "$rc" 129 "'gloat' validates options after rebuilding PATH"
 ok "$([[ -f $path_git_marker ]])" \
@@ -78,10 +73,15 @@ try "$GLOAT_BIN --which=wasmtime"
 is "$rc" 0 "'gloat --which=wasmtime' exits 0"
 has "$got" "/wasmtime" "'gloat --which=wasmtime' prints managed wasmtime path"
 
-try "PATH='$path_bin:/usr/bin:/bin' '$GLOAT_BIN' --which=lg"
+# An lg of another version on PATH must not stand in for the pinned one
+lg_bin_dir=$TMP/lg-bin
+mkdir -p "$lg_bin_dir"
+printf '#!/usr/bin/env bash\nexit 1\n' > "$lg_bin_dir/lg"
+chmod +x "$lg_bin_dir/lg"
+try "PATH='$lg_bin_dir:$PATH' '$GLOAT_BIN' --which=lg"
 is "$rc" 0 "'gloat --which=lg' exits 0"
 has "$got" "/.cache/local/let-go-" "'gloat --which=lg' prints managed lg path"
-hasnt "$got" "$path_bin/lg" "'gloat --which=lg' ignores an lg on PATH"
+hasnt "$got" "$lg_bin_dir/lg" "'gloat --which=lg' ignores an lg on PATH"
 
 try "$GLOAT_BIN --which=definitely-not-a-gloat-command"
 is "$rc" 1 "'gloat --which=missing' exits 1"

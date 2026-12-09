@@ -1,3 +1,11 @@
+- version: 0.2.0
+  date:    Wed Dec  9 12:08:30 PM EST 2026
+  changes:
+  - Keep the fake lg away from the fake make in gloat.t
+  - Resolve managed tools before PATH in --which
+  - Exclude the core names the lg runtime shadows
+  - Exit the JVM way in generated programs
+
 - version: 0.1.99
   date:    Tue Dec  8 12:16:44 PM EST 2026
   changes:

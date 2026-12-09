@@ -7,6 +7,7 @@
 ;; like LocalDate.toString. Periods are {:y :m :d} maps.
 
 (ns java-time
+  (:refer-clojure :exclude [format])
   (:require [clojure.string :as str]))
 
 (def ^:private weekday-names

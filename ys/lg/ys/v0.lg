@@ -10,6 +10,9 @@
 ;; modules), ordered maps (omap falls back to hash-map).
 
 (ns ys.v0
+  (:refer-clojure
+   :exclude [replace split trim triml trimr set reverse partition-all
+             print atom])
   (:require
    [clojure.math :as math]
    [clojure.string :as str]

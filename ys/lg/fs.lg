@@ -5,6 +5,7 @@
 ;; ys.v0.fs API backed by lg's core io fns and os namespace.
 
 (ns fs
+  (:refer-clojure :exclude [abs mkdir])
   (:require [clojure.string :as str]))
 
 (defn exists? [path] (file-exists? path))

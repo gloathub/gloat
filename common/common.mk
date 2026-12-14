@@ -1,6 +1,6 @@
-GLOAT-VERSION := 0.2.0
+GLOAT-VERSION := 0.2.1
 
-GLOJURE-VERSION := 0.7.27
+GLOJURE-VERSION := 0.7.29
 GLOJURE-REPO := https://github.com/glojurelang/glojure
 
 LET-GO-VERSION := 1.12.2

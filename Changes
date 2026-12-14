@@ -1,3 +1,8 @@
+- version: 0.2.1
+  date:    Mon Dec 14 01:27:18 PM EST 2026
+  changes:
+  - Compile namespaces in one Glojure process
+
 - version: 0.2.0
   date:    Wed Dec  9 12:08:30 PM EST 2026
   changes:

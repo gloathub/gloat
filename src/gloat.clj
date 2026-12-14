@@ -2639,28 +2639,22 @@ Less common:
                 (when-not (zero? (:exit tidy))
                   (die "go mod tidy failed in glj workspace:\n"
                        (or (not-empty (:err tidy)) (:out tidy))))))
-            ;; Compile all user namespaces
-            (doseq [ns @all-namespaces]
-              (msg "  Compiling" ns "...")
-              (let [compile-cmd
-                    (if @portable-use-found
-                      (str "(require (quote clojurestar.deps)) "
-                        "(compile (quote " ns "))")
-                      (str "(compile (quote " ns "))"))
-                    opts {:in compile-cmd
-                          :dir shared-tmpdir
-                          :extra-env compile-env
-                          :out :string
-                          :err :string}]
-                (try
-                  (let [result (process/shell (assoc opts :continue true) glj)]
-                    (when-not (zero? (:exit result))
-                      (die "glj compile failed for " ns ":\n"
-                           (or (not-empty (:err result))
-                               (:out result)))))
-                  (catch Exception e
-                    (die "glj compile failed for " ns ":\n"
-                         (.getMessage e)))))))
+            ;; Reuse the Go interop setup across all user namespaces.
+            (msg "  Compiling" (count @all-namespaces) "namespaces ...")
+            (let [forms (map #(str "(clojure.core/compile (quote " % "))")
+                             @all-namespaces)
+                  input (str (when @portable-use-found
+                               "(require (quote clojurestar.deps))\n")
+                             (str/join "\n" forms))
+                  result (process/shell {:in input
+                                         :dir shared-tmpdir
+                                         :extra-env compile-env
+                                         :out :string
+                                         :err :string
+                                         :continue true}
+                                        glj)]
+              (when-not (zero? (:exit result))
+                (die "glj compile failed:\n" (:out result) (:err result)))))
 
           ;; Copy generated user Go files to output directory under pkg/.
           ;; Runtime loaders come from the external ys-vN-glj module.
